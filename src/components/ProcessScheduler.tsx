@@ -14,7 +14,6 @@ const ProcessSchedulerComponent: React.FC<ProcessSchedulerProps> = ({ isActive }
   const [timeQuantum, setTimeQuantum] = useState(2);
   const [isRunning, setIsRunning] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const [animationIndex, setAnimationIndex] = useState(0);
 
   const scheduler = new ProcessScheduler();
 
@@ -59,13 +58,11 @@ const ProcessSchedulerComponent: React.FC<ProcessSchedulerProps> = ({ isActive }
     setProcessStats(result.processStats);
     setIsRunning(true);
     setCurrentTime(0);
-    setAnimationIndex(0);
   };
 
   const resetSimulation = () => {
     setIsRunning(false);
     setCurrentTime(0);
-    setAnimationIndex(0);
     setGanttChart([]);
     setProcessStats([]);
   };

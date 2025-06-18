@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import ProcessSchedulerComponent from './components/ProcessScheduler';
 import MemoryManagerComponent from './components/MemoryManager';
 import './App.css';

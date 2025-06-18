@@ -10,7 +10,6 @@ const MemoryManagerComponent: React.FC<MemoryManagerProps> = ({ isActive }) => {
   const [memoryManager] = useState(() => new MemoryManager(512));
   const [memoryBlocks, setMemoryBlocks] = useState<MemoryBlock[]>([]);
   const [algorithm, setAlgorithm] = useState<AllocationAlgorithm>('FirstFit');
-  const [processRequests, setProcessRequests] = useState<MemoryRequest[]>([]);
   const [memorySize, setMemorySize] = useState(512);
   const [newRequestSize, setNewRequestSize] = useState(64);
   const [allocatedProcesses, setAllocatedProcesses] = useState<string[]>([]);
@@ -130,7 +129,7 @@ const MemoryManagerComponent: React.FC<MemoryManagerProps> = ({ isActive }) => {
         <h3>内存状态可视化</h3>
         <div className="memory-bar-container">
           <div className="memory-bar">
-            {memoryBlocks.map((block, index) => (
+            {memoryBlocks.map((block) => (
               <div
                 key={block.id}
                 className={`memory-block ${block.isAllocated ? 'allocated' : 'free'}`}
@@ -210,7 +209,7 @@ const MemoryManagerComponent: React.FC<MemoryManagerProps> = ({ isActive }) => {
         <div className="allocated-processes">
           <h3>已分配进程</h3>
           <div className="process-list">
-            {stats.processes.map((process, index) => (
+            {stats.processes.map((process) => (
               <div key={process.processId} className="process-item">
                 <div 
                   className="process-color-indicator"
